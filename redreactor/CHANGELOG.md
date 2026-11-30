@@ -1,4 +1,5 @@
 # Changelog since 0.1.7
+- Update the edge app to redreactor 0.1.10a619 
 - Update the edge app to redreactor 0.1.10a618 
 - Update the edge app to redreactor 0.1.10a617 
 - Use the Mosquitto TLS port when TLS is enabled with the Supervisor broker (#78) 
