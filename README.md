@@ -11,6 +11,14 @@ Apps for Home Assistant. Allowing you to extend the functionality of your Home A
 
 Cloudflare Dynamic DNS updating service with Let's Encrypt support
 
+### &#10003; [Gatus][app-gatus]
+
+![Latest Version][gatus-version-shield]
+![Supports aarch64 Architecture][gatus-aarch64-shield]
+![Supports amd64 Architecture][gatus-amd64-shield]
+
+Health dashboard and status page for your services
+
 ### &#10003; [GoDaddy Dynamic DNS Updater][app-ddns-godaddy]
 
 ![Latest Version][ddns-godaddy-version-shield]
@@ -45,6 +53,7 @@ GitHub repository for each app. Please ensure you are creating the issue
 on the correct GitHub repository matching the app.
 
 - [Open an issue for the app: Cloudflare Dynamic DNS Updater][ddns-cloudflare-issue]
+- [Open an issue for the app: Gatus][gatus-issue]
 - [Open an issue for the app: GoDaddy Dynamic DNS Updater][ddns-godaddy-issue]
 - [Open an issue for the app: Red Reactor Battery Monitor][redreactor-issue]
 
@@ -58,6 +67,15 @@ For a general repository issue or app ideas [open an issue here][issue]
 [ddns-cloudflare-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 
 [ddns-cloudflare-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+
+
+[app-gatus]: https://github.com/mreditor97/app-gatus/tree/6822b38
+[gatus-issue]: https://github.com/mreditor97/app-gatus/issues
+[gatus-version-shield]: https://img.shields.io/badge/version-6822b38-blue.svg
+
+[gatus-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+
+[gatus-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
 
 [app-ddns-godaddy]: https://github.com/mreditor97/app-ddns-godaddy/tree/4689f46

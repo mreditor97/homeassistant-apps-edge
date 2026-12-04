@@ -1,0 +1,182 @@
+# Home Assistant App: Gatus
+
+## Installation
+
+1. Navigate in your Home Assistant front-end to **Settings** -> **Apps** -> **Install app**.
+2. Add the repository `https://github.com/mreditor97/homeassistant-apps` from the menu in the top right, if you
+   haven't already.
+3. Find the "Gatus" app and click it.
+4. Click on the "INSTALL" button.
+
+## How to use
+
+1. Add the services to check under **Endpoints** on the app's **Configuration** tab, or in the Gatus files (below).
+2. Start the app.
+3. Turn on **Show in sidebar** on the app page, and open **Gatus** from the sidebar.
+
+## Configuration
+
+Simple checks and the dashboard texts are set on the app's **Configuration** tab. Anything more (other kinds of check,
+other alert services, maintenance windows and so on) goes in Gatus's own files. Both can be used together.
+
+```yaml
+endpoints:
+  - name: Router # Name shown on the dashboard
+    url: http://192.168.1.1 # https://..., http://... or tcp://host:port
+    group: Network # Group shown on the dashboard (optional)
+    interval: 30s # How often to check, default 60s (optional)
+    conditions: "[STATUS] == 200 && [RESPONSE_TIME] < 500" # (optional, see below)
+    alert: true # Fire a gatus_alert event in Home Assistant (optional)
+homeassistant_alerts: true # Let endpoints alert Home Assistant
+ui:
+  title: Gatus # Browser tab title (optional)
+  header: Gatus # Text at the top of the dashboard (optional)
+  dashboard_heading: Health Dashboard # (optional)
+  dashboard_subheading: Monitor the health of your endpoints # (optional)
+ssl: false # HTTPS for the status page on its own port (see below)
+certfile: fullchain.pem
+keyfile: privkey.pem
+leave_front_door_open: false # Open the status page's own port without a login (optional)
+log_level: INFO # DEBUG, INFO, WARN, ERROR or FATAL
+```
+
+`conditions` are [Gatus conditions][gatus-conditions] joined with `&&`. Left empty, an `http(s)` URL has to answer
+`200` and any other URL has to connect.
+
+A `$` in an option is kept as it is.
+
+### Alerts in Home Assistant
+
+With `homeassistant_alerts` on, an endpoint with `alert: true` fires a `gatus_alert` event in Home Assistant when it
+goes down (after 3 failed checks in a row) and when it comes back. The app sends it through the Supervisor, so no
+token is needed. Use it in an automation:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: gatus_alert
+actions:
+  - action: notify.notify
+    data:
+      title: "Gatus: {{ trigger.event.data.event_data.endpoint }}"
+      message: "{{ trigger.event.data.event_data.status }}"
+```
+
+In the Gatus files, add `alerts: [{type: homeassistant, send-on-resolved: true}]` to an endpoint for the same.
+
+### Gatus files
+
+The Gatus files are in the app's configuration folder. Reach it with the Samba share, Studio Code Server or File editor
+app, in the `app_configs` folder (`addon_configs` on Home Assistant versions from before the add-on to app rename), in
+the folder ending in `_gatus`. Inside the app it is `/config`.
+
+Every `*.yaml` and `*.yml` file in the folder, and in folders inside it, is read and merged, so you can split endpoints
+over several files. Gatus checks for changes every 30 seconds and applies them without a restart. If a change is
+invalid, the log says why and Gatus keeps running with the last configuration that worked. See the
+[Gatus documentation][gatus-config] for every option.
+
+On the first start the app writes an example `config.yaml` that checks Home Assistant itself:
+
+```yaml
+endpoints:
+  - name: Home Assistant
+    group: Home Assistant
+    url: http://homeassistant:8123/manifest.json
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 1000"
+    alerts:
+      - type: homeassistant
+        send-on-resolved: true
+```
+
+It is only written when the folder has no YAML files of yours, so your changes are never overwritten. To get it back,
+remove every `*.yaml` and `*.yml` file in the folder, including in folders inside it.
+
+If your Home Assistant serves HTTPS itself (an `ssl_certificate` in its `http` configuration), change the example's
+URL to `https://homeassistant:8123/manifest.json` and add `client: { insecure: true }` to it, as the certificate
+won't be for the name `homeassistant`.
+
+The app writes `app-options.yaml` in the folder on every start, from the Configuration tab. Don't edit it: change the
+options instead. A setting can only be in one place, so leave these out of your files, or Gatus refuses the
+configuration:
+
+- `storage`: the app keeps results in SQLite at `/data/gatus.db`, which is kept across restarts and app updates and
+  included in backups.
+- `skip-invalid-config-update`: the app turns it on, so an invalid edit doesn't stop Gatus.
+- `alerting.homeassistant`, while `homeassistant_alerts` is on.
+- Any `ui` setting you set on the Configuration tab.
+- `web`: the app has Gatus listen on `127.0.0.1:8081`, where only the sidebar panel and the status page port reach it.
+
+The Home Assistant `/ssl` folder is mounted read-only at `/ssl`, for the status page's HTTPS or an endpoint's client
+certificate.
+
+### Secrets
+
+In the Gatus files, `${NAME}` is replaced with an environment variable, not with Home Assistant's `secrets.yaml`.
+Write a literal `$` as `$$`.
+
+## Sidebar panel
+
+The dashboard opens from the sidebar through Home Assistant Ingress, so it uses your Home Assistant login. Only Gatus's
+own login, if you set one, asks again (see [Gatus's own login](#gatuss-own-login)).
+
+The badge links on an endpoint's page point to the sidebar panel's address, so they only work for someone logged in to
+Home Assistant. For badges to embed elsewhere, use the status page on its own port (below).
+
+If the panel shows that it couldn't start, the app log says why. Gatus keeps monitoring and alerting meanwhile.
+
+## Status page on its own port
+
+To open the status page outside Home Assistant, for example on a wall display, set a host port for `8080/tcp` under
+**Network** on the app's **Configuration** tab. It works like the AdGuard Home app's web interface:
+
+- It asks for the username and password of a Home Assistant user. Home Assistant checks them, so there is no separate
+  password to set.
+- With `ssl: true` it uses HTTPS, with `certfile` and `keyfile` from the Home Assistant `/ssl` folder (for example from
+  the Let's Encrypt or DuckDNS app). It is then at `https://<home assistant>:<port>`, otherwise at
+  `http://<home assistant>:<port>`. Without HTTPS, the password is sent readable by anyone on the network, so turn it on
+  or put a reverse proxy with HTTPS in front.
+- `leave_front_door_open: true` drops the login, for a public status page or with [Gatus's own
+  login](#gatuss-own-login). Keep the port off the internet then, unless the page is meant to be public.
+
+Some addresses never ask for the login, as with Gatus's own login:
+
+- the health check (`/health`) and Gatus's metrics (`/metrics`, only if you turn on `metrics` in your Gatus files),
+  for `GET` only;
+- the badges and charts made for embedding, for `GET` only;
+- results pushed to [external endpoints][gatus-external] (`POST /api/v1/endpoints/<key>/external`), which Gatus checks
+  against the endpoint's own token.
+
+### Gatus's own login
+
+Gatus has its own [`security`][gatus-security] settings, with basic login or OIDC (for example Authentik). Set them in
+a Gatus file, and set `leave_front_door_open: true` so the port doesn't ask twice. Know that:
+
+- They apply to the sidebar panel too, so with basic login it asks for Gatus's password as well.
+- OIDC can't sign in inside the sidebar panel, as the sign-in leaves the Home Assistant page. Use it on the status page
+  port only. Set `redirect-url` to that port's address followed by `/authorization-code/callback`.
+- They only protect the endpoint status data. The dashboard page, badges, and the raw uptime and response time data
+  stay readable without a login.
+- OIDC sessions are kept in memory, so everyone signs in again after the app restarts.
+
+```yaml
+security:
+  oidc:
+    issuer-url: https://authentik.example.com/application/o/gatus/
+    redirect-url: https://status.example.com/authorization-code/callback
+    client-id: <client ID>
+    client-secret: <client secret>
+    scopes: [openid]
+```
+
+## Support
+
+Report problems in the [issue tracker][issue] on GitHub.
+
+[gatus-config]: https://github.com/TwiN/gatus#configuration
+[gatus-conditions]: https://github.com/TwiN/gatus#conditions
+[gatus-external]: https://github.com/TwiN/gatus#external-endpoints
+[issue]: https://github.com/mreditor97/app-gatus/issues
+[gatus-security]: https://github.com/TwiN/gatus#security

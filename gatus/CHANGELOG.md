@@ -1,0 +1,1 @@
+- Simplify the status page login, as the AdGuard Home app does
