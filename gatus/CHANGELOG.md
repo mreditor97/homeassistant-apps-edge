@@ -1,1 +1,1 @@
-- Simplify the status page login, as the AdGuard Home app does
+- Let Home Assistant discover Gatus for its Gatus integration

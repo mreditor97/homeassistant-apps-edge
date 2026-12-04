@@ -1,6 +1,6 @@
 name: Gatus
 description: Health dashboard and status page for your services
-version: 6822b38
+version: d824e02
 slug: gatus
 url: https://github.com/mreditor97/app-gatus
 startup: services
@@ -9,6 +9,8 @@ arch:
 - amd64
 init: false
 homeassistant_api: true
+discovery:
+- gatus
 auth_api: true
 ingress: true
 panel_icon: mdi:heart-pulse
