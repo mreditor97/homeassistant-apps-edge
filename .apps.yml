@@ -13,3 +13,7 @@ apps:
     repository: mreditor97/app-ddns-cloudflare
     target: ddns-cloudflare
     image: ghcr.io/mreditor97/ddns-cloudflare/{arch}
+  gatus:
+    repository: mreditor97/app-gatus
+    target: gatus
+    image: ghcr.io/mreditor97/gatus/{arch}
