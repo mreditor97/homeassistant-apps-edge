@@ -33,8 +33,8 @@ If you are more interested in stable releases of our apps:
 <https://github.com/mreditor97/homeassistant-apps>
 
 
-[release-shield]: https://img.shields.io/badge/version-99069fd-blue.svg
-[release]: https://github.com/mreditor97/app-redreactor/tree/99069fd
+[release-shield]: https://img.shields.io/badge/version-e3975b1-blue.svg
+[release]: https://github.com/mreditor97/app-redreactor/tree/e3975b1
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-no-red.svg
 [redreactor]: https://www.theredreactor.com/
