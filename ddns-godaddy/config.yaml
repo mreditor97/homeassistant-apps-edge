@@ -1,6 +1,6 @@
 name: GoDaddy Dynamic DNS Updater
 description: GoDaddy Dynamic DNS updating service with Let's Encrypt support
-version: 7c4ef3c
+version: 326f80a
 slug: ddns-godaddy
 url: https://github.com/mreditor97/app-ddns-godaddy
 startup: services
@@ -38,4 +38,4 @@ schema:
     dns_delay: int
   ipv4: str?
   ipv6: str?
-image: ghcr.io/mreditor97/ddns-godaddy/{arch}
+image: ghcr.io/mreditor97/app-ddns-godaddy/{arch}

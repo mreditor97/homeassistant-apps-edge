@@ -78,9 +78,9 @@ For a general repository issue or app ideas [open an issue here][issue]
 [gatus-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
 
-[app-ddns-godaddy]: https://github.com/mreditor97/app-ddns-godaddy/tree/7c4ef3c
+[app-ddns-godaddy]: https://github.com/mreditor97/app-ddns-godaddy/tree/326f80a
 [ddns-godaddy-issue]: https://github.com/mreditor97/app-ddns-godaddy/issues
-[ddns-godaddy-version-shield]: https://img.shields.io/badge/version-7c4ef3c-blue.svg
+[ddns-godaddy-version-shield]: https://img.shields.io/badge/version-326f80a-blue.svg
 
 [ddns-godaddy-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 
