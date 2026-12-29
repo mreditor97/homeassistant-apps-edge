@@ -1,4 +1,13 @@
 # Changelog since 0.1.7
+- Publish the image as app-redreactor (#79) 
+- Correct the note on the image name
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NpHVNRzBchnxsGjwUjWZo6 
+- Publish the image as app-redreactor
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NpHVNRzBchnxsGjwUjWZo6 
 - Update the edge app to redreactor 0.1.10a632 
 - Update the edge app to redreactor 0.1.10a620 
 - Update the edge app to redreactor 0.1.10a619 
