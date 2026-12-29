@@ -35,8 +35,8 @@ If you are more interested in stable releases of our apps:
 <https://github.com/mreditor97/homeassistant-apps>
 
 
-[release-shield]: https://img.shields.io/badge/version-165cec2-blue.svg
-[release]: https://github.com/mreditor97/app-ddns-cloudflare/tree/165cec2
+[release-shield]: https://img.shields.io/badge/version-f20007f-blue.svg
+[release]: https://github.com/mreditor97/app-ddns-cloudflare/tree/f20007f
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [cloudflare]: https://www.cloudflare.com

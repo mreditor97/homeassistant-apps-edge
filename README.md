@@ -60,9 +60,9 @@ on the correct GitHub repository matching the app.
 For a general repository issue or app ideas [open an issue here][issue]
 
 
-[app-ddns-cloudflare]: https://github.com/mreditor97/app-ddns-cloudflare/tree/165cec2
+[app-ddns-cloudflare]: https://github.com/mreditor97/app-ddns-cloudflare/tree/f20007f
 [ddns-cloudflare-issue]: https://github.com/mreditor97/app-ddns-cloudflare/issues
-[ddns-cloudflare-version-shield]: https://img.shields.io/badge/version-165cec2-blue.svg
+[ddns-cloudflare-version-shield]: https://img.shields.io/badge/version-f20007f-blue.svg
 
 [ddns-cloudflare-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 
