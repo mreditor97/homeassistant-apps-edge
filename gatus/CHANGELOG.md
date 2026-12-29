@@ -1,1 +1,1 @@
-- Run the Ingress check only when its inputs change
+- Choose an endpoint's checks from dropdowns
