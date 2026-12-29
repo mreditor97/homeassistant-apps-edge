@@ -1,6 +1,6 @@
 name: Cloudflare Dynamic DNS Updater
 description: Cloudflare Dynamic DNS updating service with Let's Encrypt support
-version: f20007f
+version: 1cabeef
 slug: ddns-cloudflare
 url: https://github.com/mreditor97/app-ddns-cloudflare
 startup: services
@@ -42,4 +42,4 @@ schema:
     dns_delay: int
   ipv4: str?
   ipv6: str?
-image: ghcr.io/mreditor97/ddns-cloudflare/{arch}
+image: ghcr.io/mreditor97/app-ddns-cloudflare/{arch}
