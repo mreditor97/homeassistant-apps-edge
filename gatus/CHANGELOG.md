@@ -1,1 +1,1 @@
-- Choose an endpoint's checks from dropdowns
+- Correct the note on the image name

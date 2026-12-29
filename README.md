@@ -69,9 +69,9 @@ For a general repository issue or app ideas [open an issue here][issue]
 [ddns-cloudflare-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
 
-[app-gatus]: https://github.com/mreditor97/app-gatus/tree/0487c85
+[app-gatus]: https://github.com/mreditor97/app-gatus/tree/fa5a024
 [gatus-issue]: https://github.com/mreditor97/app-gatus/issues
-[gatus-version-shield]: https://img.shields.io/badge/version-0487c85-blue.svg
+[gatus-version-shield]: https://img.shields.io/badge/version-fa5a024-blue.svg
 
 [gatus-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 
