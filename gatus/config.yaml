@@ -1,6 +1,6 @@
 name: Gatus
 description: Health dashboard and status page for your services
-version: d824e02
+version: 878e9cb
 slug: gatus
 url: https://github.com/mreditor97/app-gatus
 startup: services
@@ -8,6 +8,7 @@ arch:
 - aarch64
 - amd64
 init: false
+hassio_api: true
 homeassistant_api: true
 discovery:
 - gatus
@@ -19,9 +20,9 @@ map:
 - app_config:rw
 - ssl:ro
 ports:
-  8080/tcp: null
+  80/tcp: null
 ports_description:
-  8080/tcp: Status page (not needed for the sidebar panel)
+  80/tcp: Status page (not needed for the sidebar panel)
 options:
   endpoints: []
   homeassistant_alerts: true

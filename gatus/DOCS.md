@@ -104,12 +104,16 @@ endpoints:
         send-on-resolved: true
 ```
 
-It is only written when the folder has no YAML files of yours, so your changes are never overwritten. To get it back,
-remove every `*.yaml` and `*.yml` file in the folder, including in folders inside it.
+The address comes from the Supervisor, which knows Home Assistant's port and whether it serves HTTPS itself (an
+`ssl_certificate` in its `http` configuration). With HTTPS the example gets `client: { insecure: true }` too, as the
+certificate isn't for the name `homeassistant`. If the Supervisor doesn't give the address, the example isn't written,
+and the app tries again on its next start. With no other endpoint, it checks the Supervisor until then, as Gatus doesn't
+start without one.
 
-If your Home Assistant serves HTTPS itself (an `ssl_certificate` in its `http` configuration), change the example's
-URL to `https://homeassistant:8123/manifest.json` and add `client: { insecure: true }` to it, as the certificate
-won't be for the name `homeassistant`.
+The example is only written when the folder has no YAML files of yours. On every start the app sets the address in it to
+the Supervisor's, as long as nothing else in it was changed. Once you change anything but the address or the comments,
+the app leaves the file alone. To get the example back, remove every `*.yaml` and `*.yml` file in the folder, including
+in folders inside it.
 
 The app writes `app-options.yaml` in the folder on every start, from the Configuration tab. Don't edit it: change the
 options instead. A setting can only be in one place, so leave these out of your files, or Gatus refuses the
@@ -120,7 +124,7 @@ configuration:
 - `skip-invalid-config-update`: the app turns it on, so an invalid edit doesn't stop Gatus.
 - `alerting.homeassistant`, while `homeassistant_alerts` is on.
 - Any `ui` setting you set on the Configuration tab.
-- `web`: the app has Gatus listen on `127.0.0.1:8081`, where only the sidebar panel and the status page port reach it.
+- `web`: the app has Gatus listen on `127.0.0.1:28347`, where only the sidebar panel and the status page port reach it.
 
 The Home Assistant `/ssl` folder is mounted read-only at `/ssl`, for the status page's HTTPS or an endpoint's client
 certificate.
@@ -142,13 +146,13 @@ If the panel shows that it couldn't start, the app log says why. Gatus keeps mon
 
 ## Status page on its own port
 
-To open the status page outside Home Assistant, for example on a wall display, set a host port for `8080/tcp` under
+To open the status page outside Home Assistant, for example on a wall display, set a host port for `80/tcp` under
 **Network** on the app's **Configuration** tab. It works like the AdGuard Home app's web interface:
 
 - It asks for the username and password of a Home Assistant user. Home Assistant checks them, so there is no separate
   password to set.
 - With `ssl: true` it uses HTTPS, with `certfile` and `keyfile` from the Home Assistant `/ssl` folder (for example from
-  the Let's Encrypt or DuckDNS app). It is then at `https://<home assistant>:<port>`, otherwise at
+  the Let's Encrypt or DuckDNS app). The app won't start with the port set until those files exist. It is then at `https://<home assistant>:<port>`, otherwise at
   `http://<home assistant>:<port>`. Without HTTPS, the password is sent readable by anyone on the network, so turn it on
   or put a reverse proxy with HTTPS in front.
 - `leave_front_door_open: true` drops the login, for a public status page or with [Gatus's own

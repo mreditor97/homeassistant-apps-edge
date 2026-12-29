@@ -1,1 +1,1 @@
-- Let Home Assistant discover Gatus for its Gatus integration
+- Run the Ingress check only when its inputs change
