@@ -32,8 +32,8 @@ If you are more interested in stable releases of our apps:
 <https://github.com/mreditor97/homeassistant-apps>
 
 
-[release-shield]: https://img.shields.io/badge/version-fa5a024-blue.svg
-[release]: https://github.com/mreditor97/app-gatus/tree/fa5a024
+[release-shield]: https://img.shields.io/badge/version-2fc9313-blue.svg
+[release]: https://github.com/mreditor97/app-gatus/tree/2fc9313
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [gatus]: https://github.com/TwiN/gatus

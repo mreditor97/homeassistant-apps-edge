@@ -1,1 +1,1 @@
-- Correct the note on the image name
+- ⬆️ Update App base image to v3.25
