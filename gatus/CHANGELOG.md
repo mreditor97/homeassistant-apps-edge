@@ -1,4 +1,6 @@
 # Changelog since 1.0.0
+- ⬆️: migrate Renovate config 
+- ⬆️: migrate config .github/renovate.json 
 - Use the stable list's address in the integration example 
 - DOCS: the integration's example address is the stable list's
 
