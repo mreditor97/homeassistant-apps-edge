@@ -1,6 +1,6 @@
 name: Gatus
 description: Health dashboard and status page for your services
-version: 2fc9313
+version: '3916342'
 slug: gatus
 url: https://github.com/mreditor97/app-gatus
 startup: services
